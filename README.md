@@ -1,55 +1,54 @@
-# transcript-to-visual-report
+# transcript-to-visual-report · V2.0
 
-一套跨平台通用的 **Agent Skill**：将杂乱的语音转写稿、年终复盘、访谈实录、播客干货、会议纪要、读书笔记或课后复习单，转化为**单文件、零外链、浅/深双主题自适应、移动端与打印皆友好、带按需轻交互与原话溯源**的编辑部级互动图文 HTML 简报。
+把口述转写、访谈、读书笔记和规划整理成一份可离线阅读、打印和回查原文的 HTML 报告。先按阅读目的决定保留什么、如何重组，再判断图表是否能让内容更容易理解。
 
-## 核心特性
+## 快速安装
 
-- **编辑室级重构**：倒金字塔 Hero 首屏（评分型 / 3 条结论卡 / 纯导语型 3 种变体自适应）+ 跨段主题聚类 + 按短/中/长篇自动匹配模块密度。
-- **零幻觉原话溯源**：每张图表强制绑定 `data-visual-source` 原文依据，自动生成可点击展开的「原话」抽屉；概数与定性示意在 `<figcaption>` 诚实标注。
-- **15+ 视觉组件库**：8 类手写内联 SVG（全 CSS 变量着色，暗黑模式零违和，带 `.svg-halo` 防压线护盾）+ 7 类纯 CSS 信息图交替混排。
-- **按需内容轻交互**：吸顶章节导航、阅读进度条、精简/全文视图、浅/深色切换，以及按需启用的复选行动清单、可填写工作表（一键复制 Markdown）、零 JS 折叠自测问答。
-- **工程兜底**：内置类名无关的移动端安全网 CSS 与 `@media print` 杂志级打印/PDF 样式。
-
-## 目录结构
-
-```text
-skills/transcript-to-visual-report/
-├── SKILL.md                                     # 核心 5 步转化 SOP 与质量自检清单
-├── references/
-│   ├── design-system-and-css.md                 # 3 套配色预设、全套组件 CSS、移动端安全网与打印样式
-│   └── svg-chart-cookbook.md                    # 8 类内联 SVG + 7 类纯 CSS 信息图代码手册与防压线铁律
-└── examples/
-    ├── starter-template.html                    # 单文件零依赖互动骨架模板
-    └── demo-dan-10000h-self-improvement.html    # 完整实战转化样例
-```
-
-## 快速安装与调取
-
-### 方式 1：使用 `skills` CLI 一键安装（支持 Claude Code / Cursor / Codex / Antigravity 等）
+在有 Node.js 和 Git 的环境中运行以下命令，按提示选择 Agent 和安装范围。
 
 ```bash
-npx skills add cenzuook/transcript-to-visual-report-skill
+npx skills add cenzuook/transcript-to-visual-report-skill --skill transcript-to-visual-report
 ```
 
-### 方式 2：手动克隆到任意 Agent 的 `skills/` 目录
+只安装到当前项目的 Codex、Claude Code 和 Cursor，可用下面的命令。按需保留对应的 Agent 名称。需要跨项目使用时将 `--project` 改为 `--global`。
 
 ```bash
-git clone https://github.com/cenzuook/transcript-to-visual-report-skill.git
-# 将其中的 skills/transcript-to-visual-report 目录复制到：
-# - Claude Code: ~/.claude/skills/
-# - Codex:       ~/.codex/skills/ 或 ~/.agents/skills/
-# - Cursor:      ~/.cursor/skills/ 或 .cursor/skills/
-# - Antigravity: ~/.gemini/config/skills/ 或 .agents/skills/
+npx skills add cenzuook/transcript-to-visual-report-skill --skill transcript-to-visual-report --project --agent codex claude-code cursor
 ```
 
-### 方式 3：网页版 AI 直接读取（无需安装）
+也可[下载 ZIP](https://github.com/cenzuook/transcript-to-visual-report-skill/archive/refs/heads/main.zip)，解压后把 [skills/transcript-to-visual-report](skills/transcript-to-visual-report) 整个文件夹复制到目标工具的技能目录。保留 `SKILL.md`、`references/`、`examples/` 和 `scripts/` 的相对位置。已有旧版时请先备份个人修改。
 
-把以下原始链接或内容直接提供给任意 AI（ChatGPT / Claude / Gemini / DeepSeek 等）：
+安装后，在支持 Agent Skills 的工具中打开项目，用技能名调取。可在 [SKILL.md](skills/transcript-to-visual-report/SKILL.md) 的文件头查看版本。
 
-- 核心指令：`https://raw.githubusercontent.com/cenzuook/transcript-to-visual-report-skill/main/skills/transcript-to-visual-report/SKILL.md`
-- 设计系统：`https://raw.githubusercontent.com/cenzuook/transcript-to-visual-report-skill/main/skills/transcript-to-visual-report/references/design-system-and-css.md`
-- 图表手册：`https://raw.githubusercontent.com/cenzuook/transcript-to-visual-report-skill/main/skills/transcript-to-visual-report/references/svg-chart-cookbook.md`
+## 选择编辑模式
 
-## 使用口令示例
+| 模式 | 适用材料 | 编辑重点 |
+| --- | --- | --- |
+| 档案 | 年度复盘、个人日记、重要谈话 | 保留语气、时间线、矛盾和思考过程 |
+| 编辑简报 | 访谈、播客、会议 | 跨段整理主题，前置可靠结论，标明分歧和条件 |
+| 知识整理 | 书籍、课程、研究资料 | 梳理概念、关系、案例和适用边界 |
+| 决策行动 | 年度规划、项目决策 | 分清约束、备选、已决事项和待解问题 |
 
-> 用 `transcript-to-visual-report` 技能，把下面这段原文转化成单文件互动图文 HTML，保存为 `report.html`：
+**试一试**
+
+> 用 transcript-to-visual-report 的档案模式整理附件中的年度复盘，保留第一人称和仍在犹豫的部分。让关键段落可以回查原文，输出一份可离线打开的 report.html。
+
+## 报告与示例
+
+- 正文和图表都可以关联多段出处，区分直接引语、转述、归纳、计算和额外建议。详见[溯源和交互约定](skills/transcript-to-visual-report/references/provenance-and-interaction.md)。
+- [视觉映射表](skills/transcript-to-visual-report/references/visual-mapping.md)帮助选择图示。文字足够清楚时可以不放图。样式和交互脚本内联，支持浅深色、窄屏与打印。
+- [档案示例](skills/transcript-to-visual-report/examples/demo-archive.html)保留未决问题。[会议模板](skills/transcript-to-visual-report/examples/starter-template.html)展示带条件的行动清单。[知识整理示例](skills/transcript-to-visual-report/examples/demo-dan-10000h-self-improvement.html)展示图解与练习。下载后在浏览器中打开 HTML 即可体验。
+
+报告可能包含完整原文。分享前请检查正文、原稿、隐藏内容和导出内容。工作表会尝试保存在当前浏览器，建议将重要填写内容导出留存。
+
+## 检查报告
+
+如需自动检查，可在仓库根目录使用 Python 3 运行随附脚本，无需第三方 Python 包。
+
+```bash
+python skills/transcript-to-visual-report/scripts/check_report.py report.html
+```
+
+脚本检查页面结构、页内链接、出处和标记的引语等。内容保真度、移动端排版和交互还需按[验收清单](skills/transcript-to-visual-report/references/acceptance.md)复核。
+
+[MIT 许可证](LICENSE)
